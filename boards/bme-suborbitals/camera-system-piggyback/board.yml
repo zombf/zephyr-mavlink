@@ -1,0 +1,6 @@
+board:
+  name: camera-system-piggyback
+  full_name: BME Suborbitals Camera System Piggyback
+  vendor: bme-suborbitals
+  socs:
+    - name: stm32f446xx

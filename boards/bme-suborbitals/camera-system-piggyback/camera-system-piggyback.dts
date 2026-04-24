@@ -1,0 +1,73 @@
+/dts-v1/;
+
+#include <st/f4/stm32f446Xe.dtsi>
+#include <st/f4/stm32f446r(c-e)tx-pinctrl.dtsi>
+
+/ {
+	model = "Camera System Piggyback";
+	compatible = "bme-suborbitals,camera-system-piggyback";
+	
+	chosen {
+		zephyr,flash = &flash0;
+		zephyr,sram = &sram0;
+	};
+
+	aliases {
+		led0 = &led_status_b;
+		//cam_switch = &cam_switch;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+		
+		led_status_b: led_0 {
+			gpios = <&gpioa 2 GPIO_ACTIVE_LOW>;
+			label = "STATUS blue";
+		};
+
+		led_status_g: led_1 {
+			gpios = <&gpioa 1 GPIO_ACTIVE_LOW>;
+			label = "STATUS green";
+		};
+
+		led_status_r: led_2 {
+			gpios = <&gpioa 0 GPIO_ACTIVE_LOW>;
+			label = "STATUS red";
+		};
+	};
+
+	cam_switch: node{
+		gpios = <&gpioa 8 GPIO_ACTIVE_LOW>;
+	};
+	
+	
+};
+
+&pll {
+	div-m = <4>;
+	mul-n = <180>;
+	div-p = <2>;
+	//div-q = <2>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+&rcc {
+	clocks = <&pll>;
+	clock-frequency = <DT_FREQ_M(180)>;
+	ahb-prescaler = <1>;
+	apb1-prescaler = <4>;
+	apb2-prescaler = <2>;
+};
+
+&clk_hse {
+	clock-frequency = <DT_FREQ_M(8)>;
+	status = "okay";
+};
+
+&usart1 {
+	status = "okay";
+	current-speed = <115200>;
+	pinctrl-0 = <&usart1_tx_pb6 &usart1_rx_pb7>;
+	pinctrl-names = "default";	
+};
