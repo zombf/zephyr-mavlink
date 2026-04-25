@@ -1,6 +1,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/device.h>
 #include <zephyr/drivers/gpio.h>
+#include <common/mavlink.h>
 
 //#define CAM_SWITCH DT_GPIO_CTLR_BY_IDX(DT_NODELABEL(cam_switch), gpios, 1); //method 1
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios); //method 2 -->kell alias
